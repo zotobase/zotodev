@@ -4,6 +4,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LogoMark } from "@/components/logo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="wrap header">
           <a className="brand" href="/" aria-label="Zoto home">
-            <span className="brand__dot" aria-hidden="true" />
+            <LogoMark size={22} className="brand__mark" />
             zoto
           </a>
           <nav className="nav" aria-label="Main">

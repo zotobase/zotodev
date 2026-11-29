@@ -9,12 +9,15 @@ export default function OpengraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#101010", color: "#fffffff5" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 40, fontWeight: 600 }}>
-          <div style={{ width: 20, height: 20, borderRadius: 9999, background: "#c4e58a" }} />
+          <svg width="56" height="33" viewBox="41 71.5 144 84" fill="#ffffff">
+            <path d="M41.5 108 132 72v36z" />
+            <path d="M95 119h89.5L95 155z" />
+          </svg>
           zoto
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.1 }}>A home for everything Zoto builds.</div>
-          <div style={{ fontSize: 30, color: "#ffffff9e" }}>zoto.dev · Zoto Book — microfinance ERP</div>
+          <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.1 }}>A home for all Zoto Products</div>
+          <div style={{ fontSize: 30, color: "#ffffff9e" }}>zoto.dev</div>
         </div>
       </div>
     ),

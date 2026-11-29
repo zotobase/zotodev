@@ -1,5 +1,5 @@
 import { apps, site, type App } from "@/lib/site";
-import { ArrowUpRightIcon, BookIcon, PlusIcon } from "@/components/icons";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 function jsonLd() {
   return {
@@ -32,32 +32,38 @@ function jsonLd() {
   };
 }
 
-function AppCard({ app }: { app: App }) {
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function AppCard({ app, index }: { app: App; index: number }) {
   return (
-    <article className="card" aria-labelledby={`${app.slug}-name`}>
-      <div className="card__head">
-        <span className="tile">
-          <BookIcon className="ico ico--lg" />
-        </span>
-        <div className="card__titles">
-          <h3 id={`${app.slug}-name`} className="card__title">{app.name}</h3>
-          <p className="card__sub">{app.domain}</p>
-        </div>
-        <span className="pill">
-          <span className="pill__dot" aria-hidden="true" />
+    <a className="card" href={app.url} target="_blank" rel="noopener">
+      <span className="corner corner--tl" aria-hidden="true" />
+      <span className="corner corner--tr" aria-hidden="true" />
+      <span className="corner corner--bl" aria-hidden="true" />
+      <span className="corner corner--br" aria-hidden="true" />
+
+      <div className="card__top">
+        <span className="card__index">{pad(index + 1)}</span>
+        <span className="status">
+          <span className="status__dot" aria-hidden="true" />
           {app.status}
         </span>
       </div>
-      <div className="card__body">
-        <p className="card__desc">{app.summary}</p>
+
+      <div>
+        <h3 className="card__name">{app.name}</h3>
+        <p className="card__domain">{app.domain}</p>
       </div>
-      <div className="card__foot">
-        <a className="btn btn--accent btn--block" href={app.url} target="_blank" rel="noopener">
-          Open {app.name}
+
+      <p className="card__desc">{app.summary}</p>
+
+      <div className="card__bottom">
+        <span className="card__category">{app.category}</span>
+        <span className="card__arrow" aria-hidden="true">
           <ArrowUpRightIcon />
-        </a>
+        </span>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -67,8 +73,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
 
       <section className="wrap hero" aria-labelledby="hero-title">
-        <p className="overline">zoto.dev</p>
-        <h1 id="hero-title" className="hero__title">A home for everything Zoto builds.</h1>
+        <h1 id="hero-title" className="hero__title">A home for all Zoto Products</h1>
       </section>
 
       <section id="apps" className="wrap apps" aria-labelledby="apps-title">
@@ -78,17 +83,15 @@ export default function Home() {
         </div>
 
         <div className="grid">
-          {apps.map((app) => (
-            <AppCard key={app.slug} app={app} />
+          {apps.map((app, i) => (
+            <AppCard key={app.slug} app={app} index={i} />
           ))}
 
           <div className="soon">
-            <span className="tile tile--sm">
-              <PlusIcon />
-            </span>
+            <span className="soon__index">{pad(apps.length + 1)}</span>
             <div>
-              <p className="soon__title">More apps on the way</p>
-              <p className="soon__sub">New Zoto apps will appear here.</p>
+              <p className="soon__title">More products on the way</p>
+              <p className="soon__sub">new zoto products will appear here</p>
             </div>
           </div>
         </div>
