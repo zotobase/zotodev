@@ -4,6 +4,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LogoMark } from "@/components/logo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,26 +41,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <header className="header">
-          <div className="col line-bottom">
-            <div className="header__bar">
-              <a className="brand" href="/" aria-label="Zoto home">
-                <span className="brand__dot" aria-hidden="true" />
-                zoto
+        <header className="wrap header">
+          <a className="brand" href="/" aria-label="Zoto home">
+            <LogoMark size={22} className="brand__mark" />
+            zoto
+          </a>
+          <nav className="nav" aria-label="Main">
+            {site.nav.map((item) => (
+              <a key={item.href} className="nav__link" href={item.href}>
+                {item.label}
               </a>
-              <nav className="nav" aria-label="Main">
-                {site.nav.map((item) => (
-                  <a key={item.href} className="nav__link" href={item.href}>
-                    {item.label}
-                  </a>
-                ))}
-                <span className="nav__sep" aria-hidden="true" />
-                <ThemeToggle />
-              </nav>
-            </div>
-          </div>
+            ))}
+            <ThemeToggle />
+          </nav>
         </header>
         {children}
+        <footer className="footer">
+          <div className="wrap footer__inner">
+            <span>© {new Date().getFullYear()} Zoto</span>
+          </div>
+        </footer>
       </body>
     </html>
   );
