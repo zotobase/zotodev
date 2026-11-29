@@ -3,7 +3,7 @@ export const site = {
   url: "https://zoto.dev",
   title: "Zoto — Apps by Zoto",
   description:
-    "Every app built by Zoto in one place. Start with Zoto Book, a microfinance ERP for loans, savings, members, reporting, POS and ERP.",
+    "Every app built by Zoto in one place. Start with ZotoBook, a microfinance ERP for loans, savings, members, reporting, POS and ERP.",
   nav: [
     { label: "Apps", href: "/#apps" },
     { label: "Blog", href: "https://blog.zoto.dev" },
@@ -28,7 +28,7 @@ export type App = {
 export const apps: App[] = [
   {
     slug: "zoto-book",
-    name: "Zoto Book",
+    name: "ZotoBook",
     url: "https://zotobook.com",
     domain: "zotobook.com",
     category: "Microfinance ERP",

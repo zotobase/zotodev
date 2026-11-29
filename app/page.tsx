@@ -36,7 +36,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 function AppCard({ app, index }: { app: App; index: number }) {
   return (
-    <a className="card" href={app.url} target="_blank" rel="noopener">
+    <article className="card">
       <span className="corner corner--tl" aria-hidden="true" />
       <span className="corner corner--tr" aria-hidden="true" />
       <span className="corner corner--bl" aria-hidden="true" />
@@ -51,7 +51,10 @@ function AppCard({ app, index }: { app: App; index: number }) {
       </div>
 
       <div>
-        <h3 className="card__name">{app.name}</h3>
+        {/* The one real link: plain, followable, and stretched over the whole card in CSS. */}
+        <h3 className="card__name">
+          <a href={app.url}>{app.name}</a>
+        </h3>
         <p className="card__domain">{app.domain}</p>
       </div>
 
@@ -63,7 +66,7 @@ function AppCard({ app, index }: { app: App; index: number }) {
           <ArrowUpRightIcon />
         </span>
       </div>
-    </a>
+    </article>
   );
 }
 

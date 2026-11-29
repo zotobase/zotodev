@@ -110,14 +110,17 @@ main { flex-grow: 1; }
   transition: background-color .2s var(--ease), border-color .2s var(--ease);
 }
 .card:hover { border-color: var(--border-strong); background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
-.card:focus-visible { outline: 2px solid var(--text-title); outline-offset: 3px; }
+.card:has(.card__name a:focus-visible) { outline: 2px solid var(--text-title); outline-offset: 3px; }
+.card__name a { color: inherit; text-decoration: none; outline: none; }
+/* stretch the name link over the whole card */
+.card__name a::after { content: ""; position: absolute; inset: -1px; z-index: 1; }
 /* accent rule that draws across the top on hover */
 .card::before {
   content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 2px;
   background: var(--accent-line); transform: scaleX(0); transform-origin: left;
   transition: transform .35s var(--ease);
 }
-.card:hover::before, .card:focus-visible::before { transform: scaleX(1); }
+.card:hover::before, .card:has(.card__name a:focus-visible)::before { transform: scaleX(1); }
 .corner { position: absolute; width: 9px; height: 9px; border: 0 solid var(--text-hint); transition: border-color .2s var(--ease); pointer-events: none; }
 .corner--tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
 .corner--tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
