@@ -1,8 +1,6 @@
 import { apps, site, type App } from "@/lib/site";
 import { ArrowUpRightIcon, BookIcon, PlusIcon } from "@/components/icons";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 function jsonLd() {
   return {
     "@context": "https://schema.org",
@@ -34,55 +32,30 @@ function jsonLd() {
   };
 }
 
-function AppEntry({ app, index }: { app: App; index: number }) {
+function AppCard({ app }: { app: App }) {
   return (
-    <article className="app line-bottom" aria-labelledby={`${app.slug}-name`}>
-      <div className="app__index" aria-hidden="true">{pad(index + 1)}</div>
-      <div className="app__body">
-        <div className="app__top">
-          <span className="tile">
-            <BookIcon className="ico ico--lg" />
-          </span>
-          <div className="app__titles">
-            <h3 id={`${app.slug}-name`} className="app__name">{app.name}</h3>
-            <span className="app__category">{app.category}</span>
-          </div>
-          <span className="pill">
-            <span className="pill__dot" aria-hidden="true" />
-            {app.status}
-          </span>
+    <article className="card" aria-labelledby={`${app.slug}-name`}>
+      <div className="card__head">
+        <span className="tile">
+          <BookIcon className="ico ico--lg" />
+        </span>
+        <div className="card__titles">
+          <h3 id={`${app.slug}-name`} className="card__title">{app.name}</h3>
+          <p className="card__sub">{app.domain}</p>
         </div>
-
-        <div>
-          <p className="app__tagline">{app.tagline}</p>
-          <p className="app__desc">{app.description}</p>
-        </div>
-
-        <ul className="tags" aria-label={`${app.name} modules`}>
-          {app.modules.map((m) => (
-            <li key={m} className="tag">{m}</li>
-          ))}
-        </ul>
-
-        <dl className="facts">
-          {app.facts.map((f) => (
-            <div key={f.label} className="fact">
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="app__actions">
-          <a className="btn btn--accent" href={app.url} target="_blank" rel="noopener">
-            Open {app.name}
-            <ArrowUpRightIcon />
-          </a>
-          <a className="link-mono" href={app.url} target="_blank" rel="noopener">
-            {app.domain}
-            <ArrowUpRightIcon />
-          </a>
-        </div>
+        <span className="pill">
+          <span className="pill__dot" aria-hidden="true" />
+          {app.status}
+        </span>
+      </div>
+      <div className="card__body">
+        <p className="card__desc">{app.summary}</p>
+      </div>
+      <div className="card__foot">
+        <a className="btn btn--accent btn--block" href={app.url} target="_blank" rel="noopener">
+          Open {app.name}
+          <ArrowUpRightIcon />
+        </a>
       </div>
     </article>
   );
@@ -90,70 +63,36 @@ function AppEntry({ app, index }: { app: App; index: number }) {
 
 export default function Home() {
   return (
-    <div className="shell">
+    <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
 
-      <main className="col">
-        <div className="ruler" aria-hidden="true">
-          <span className="ruler__tick ruler__tick--l" />
-          <span className="ruler__tick ruler__tick--r" />
-          <div className="ruler__line">
-            <span />
-            <span className="ruler__label">zoto.dev</span>
-            <span />
-          </div>
+      <section className="wrap hero" aria-labelledby="hero-title">
+        <p className="overline">zoto.dev</p>
+        <h1 id="hero-title" className="hero__title">A home for everything Zoto builds.</h1>
+      </section>
+
+      <section id="apps" className="wrap apps" aria-labelledby="apps-title">
+        <div className="apps__head">
+          <h2 id="apps-title" className="apps__title">Apps</h2>
+          <span className="count">{apps.length}</span>
         </div>
 
-        <section className="line-top" aria-labelledby="hero-title">
-          <div className="hero__canvas line-bottom">
-            <span className="hero__tag">
-              <span className="brand__dot" aria-hidden="true" />
-              apps by zoto
-            </span>
-          </div>
-          <h1 id="hero-title" className="hero__title line-bottom">A home for everything Zoto builds.</h1>
-          <p className="hero__meta">
-            {pad(apps.length)} {apps.length === 1 ? "app" : "apps"} live · more on the way
-          </p>
-        </section>
-
-        <div className="stripes line-bottom" aria-hidden="true" />
-
-        <section id="apps" aria-labelledby="apps-title">
-          <div className="panel__head line-bottom">
-            <h2 id="apps-title" className="panel__title">Apps</h2>
-            <span className="panel__count">{pad(apps.length)}</span>
-          </div>
-
-          {apps.map((app, i) => (
-            <AppEntry key={app.slug} app={app} index={i} />
+        <div className="grid">
+          {apps.map((app) => (
+            <AppCard key={app.slug} app={app} />
           ))}
 
-          <div className="app app--soon">
-            <div className="app__index" aria-hidden="true">{pad(apps.length + 1)}</div>
-            <div className="app__body">
-              <span className="tile"><PlusIcon /></span>
-              <div>
-                <p className="soon__title">More apps on the way</p>
-                <p className="soon__sub">new zoto apps will appear here</p>
-              </div>
+          <div className="soon">
+            <span className="tile tile--sm">
+              <PlusIcon />
+            </span>
+            <div>
+              <p className="soon__title">More apps on the way</p>
+              <p className="soon__sub">New Zoto apps will appear here.</p>
             </div>
           </div>
-        </section>
-
-        <div className="stripes line-bottom" aria-hidden="true" />
-
-        <footer className="footer">
-          <span>© {new Date().getFullYear()} Zoto</span>
-          <nav aria-label="Footer">
-            {apps.map((app) => (
-              <a key={app.slug} href={app.url}>{app.domain}</a>
-            ))}
-            <a href="https://blog.zoto.dev">blog.zoto.dev</a>
-          </nav>
-        </footer>
-        <div className="tail line-top" />
-      </main>
-    </div>
+        </div>
+      </section>
+    </main>
   );
 }

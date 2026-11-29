@@ -20,6 +20,6 @@ npm run dev     # http://localhost:3000
 npm run build && npm start
 ```
 
-- **Add an app:** append an entry to `apps` in `lib/site.ts`; the list, JSON-LD and footer update from it.
+- **Add an app:** append an entry to `apps` in `lib/site.ts`; the cards and JSON-LD update from it.
 - **Nav links:** `site.nav` in `lib/site.ts`.
 - **SEO:** metadata in `app/layout.tsx`, JSON-LD (`WebSite`, `Organization`, `ItemList` of `SoftwareApplication`) in `app/page.tsx`, plus `sitemap.xml`, `robots.txt`, an Open Graph image and favicon from `app/`.

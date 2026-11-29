@@ -17,9 +17,9 @@ export type App = {
   domain: string;
   category: string;
   tagline: string;
+  /** One or two lines shown on the zoto.dev card. */
+  summary: string;
   description: string;
-  modules: string[];
-  facts: { label: string; value: string }[];
   status: "Live" | "Beta" | "Coming soon";
   price?: { amount: number; currency: string };
 };
@@ -33,14 +33,9 @@ export const apps: App[] = [
     domain: "zotobook.com",
     category: "Microfinance ERP",
     tagline: "Modern finance infrastructure for everyone.",
+    summary: "Microfinance ERP for members, loans, savings, reporting, POS and ERP in one platform.",
     description:
       "One platform to manage members, loans, savings, reporting, POS and ERP — built for the way financial institutions actually work.",
-    modules: ["Loans", "Savings", "Members", "Accounts", "Reporting", "Expenses", "POS", "ERP"],
-    facts: [
-      { label: "Pricing", value: "₹3,999 / month" },
-      { label: "Trial", value: "7 days, no card" },
-      { label: "Setup", value: "No IT team needed" },
-    ],
     status: "Live",
     price: { amount: 3999, currency: "INR" },
   },
