@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/outfit";
-import "@fontsource-variable/jetbrains-mono";
+import Image from "next/image";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/geist-mono/400.css";
+import "@fontsource/geist-mono/600.css";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { LogoMark } from "@/components/logo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -26,39 +29,59 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#101010" },
-    { media: "(prefers-color-scheme: light)", color: "#f9f9f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
   ],
 };
 
-// Runs before paint so a saved light theme never flashes dark.
+// Runs before paint: a saved choice wins, otherwise CSS follows the system setting.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <header className="wrap header">
-          <a className="brand" href="/" aria-label="Zoto home">
-            <LogoMark size={22} className="brand__mark" />
-            zoto
-          </a>
-          <nav className="nav" aria-label="Main">
-            {site.nav.map((item) => (
-              <a key={item.href} className="nav__link" href={item.href}>
-                {item.label}
-              </a>
-            ))}
-            <ThemeToggle />
+        <header className="topnav">
+          <nav aria-label="Primary" className="wrap topnav__bar">
+            <a className="brand" href="/" aria-label="Zoto home">
+              <Image className="brand__logo" src="/zoto.jpeg" alt="" width={24} height={24} priority />
+              <span>
+                zoto<span className="brand__muted">.dev</span>
+              </span>
+            </a>
+            <ul className="nav">
+              {site.nav.map((item) => (
+                <li key={item.href}>
+                  <a className="nav__link" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="topnav__end">
+              <ThemeToggle />
+            </div>
           </nav>
         </header>
         {children}
-        <footer className="footer">
-          <div className="wrap footer__inner">
-            <span>© {new Date().getFullYear()} Zoto</span>
+        <footer className="footer gutter">
+          <div className="wrap">
+            <p className="footer__mark" aria-hidden="true">
+              Zoto
+            </p>
+            <div className="footer__row">
+              <p>© {new Date().getFullYear()} Zoto</p>
+              <nav aria-label="Footer" className="footer__nav">
+                {site.nav.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
           </div>
         </footer>
       </body>

@@ -21,6 +21,8 @@ export type App = {
   summary: string;
   description: string;
   status: "Live" | "Beta" | "Coming soon";
+  /** Icon shown in the card's tile; see `appIcons` in app/page.tsx. */
+  icon: "book";
   price?: { amount: number; currency: string };
 };
 
@@ -37,6 +39,7 @@ export const apps: App[] = [
     description:
       "One platform to manage members, loans, savings, reporting, POS and ERP — built for the way financial institutions actually work.",
     status: "Live",
+    icon: "book",
     price: { amount: 3999, currency: "INR" },
   },
 ];

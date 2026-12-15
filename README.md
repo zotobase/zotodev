@@ -12,7 +12,7 @@ Owns [Zoto](https://zoto.dev). ⭐️
 
 ## This repository: zoto.dev
 
-The zoto.dev homepage — a Next.js (App Router) site that lists every Zoto app. Pages are server components and are prerendered to static HTML at build time, so search engines get the full content without running JavaScript. Styling uses the Zoto Design tokens (`app/globals.css`), dark by default with a light theme toggle.
+The zoto.dev homepage — a Next.js (App Router) site that lists every Zoto app. Pages are server components and are prerendered to static HTML at build time, so search engines get the full content without running JavaScript. Styling follows ZotoBook's marketing pages: the same tokens (`app/globals.css`), Poppins and Geist Mono, light or dark from the system setting, with a theme toggle that remembers a choice.
 
 ```bash
 npm install

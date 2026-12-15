@@ -1,5 +1,8 @@
 import { apps, site, type App } from "@/lib/site";
-import { ArrowUpRightIcon } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, BookOpen, Plus } from "lucide-react";
+
+/** Icons an app card can show; keys are `App["icon"]` in lib/site.ts. */
+const appIcons = { book: BookOpen } as const;
 
 function jsonLd() {
   return {
@@ -35,36 +38,26 @@ function jsonLd() {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function AppCard({ app, index }: { app: App; index: number }) {
+  const Icon = appIcons[app.icon];
   return (
     <article className="card">
-      <span className="corner corner--tl" aria-hidden="true" />
-      <span className="corner corner--tr" aria-hidden="true" />
-      <span className="corner corner--bl" aria-hidden="true" />
-      <span className="corner corner--br" aria-hidden="true" />
-
       <div className="card__top">
-        <span className="card__index">{pad(index + 1)}</span>
-        <span className="status">
-          <span className="status__dot" aria-hidden="true" />
-          {app.status}
+        <span className="tile" aria-hidden="true">
+          <Icon className="ico" aria-hidden="true" />
         </span>
+        <span className="card__index">{pad(index + 1)}</span>
       </div>
 
-      <div>
-        {/* The one real link: plain, followable, and stretched over the whole card in CSS. */}
-        <h3 className="card__name">
-          <a href={app.url}>{app.name}</a>
-        </h3>
-        <p className="card__domain">{app.domain}</p>
-      </div>
-
+      {/* The one real link: plain, followable, and stretched over the whole card in CSS. */}
+      <h3 className="card__name">
+        <a href={app.url}>{app.name}</a>
+      </h3>
+      <p className="card__domain">{app.domain}</p>
       <p className="card__desc">{app.summary}</p>
 
       <div className="card__bottom">
-        <span className="card__category">{app.category}</span>
-        <span className="card__arrow" aria-hidden="true">
-          <ArrowUpRightIcon />
-        </span>
+        <span className="badge">{app.category}</span>
+        <ArrowUpRight className="ico card__arrow" aria-hidden="true" />
       </div>
     </article>
   );
@@ -75,26 +68,40 @@ export default function Home() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
 
-      <section className="wrap hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" className="hero__title">A home for all Zoto Products</h1>
+      <section className="hero gutter" aria-labelledby="hero-title">
+        <div className="hero__grid" aria-hidden="true" />
+        <div className="wrap hero__inner">
+          <h1 id="hero-title" className="hero__title rise">
+            A home for all Zoto Products
+          </h1>
+          <div className="hero__actions rise rise--1">
+            <a className="btn btn--primary" href="#apps">
+              View apps <ArrowRight className="ico" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </section>
 
-      <section id="apps" className="wrap apps" aria-labelledby="apps-title">
-        <div className="apps__head">
-          <h2 id="apps-title" className="apps__title">Apps</h2>
-          <span className="count">{apps.length}</span>
-        </div>
+      <section id="apps" className="apps gutter" aria-labelledby="apps-title">
+        <div className="wrap">
+          <h2 id="apps-title" className="eyebrow">
+            <span className="dot" />
+            Apps
+          </h2>
 
-        <div className="grid">
-          {apps.map((app, i) => (
-            <AppCard key={app.slug} app={app} index={i} />
-          ))}
+          <div className="grid">
+            {apps.map((app, i) => (
+              <AppCard key={app.slug} app={app} index={i} />
+            ))}
 
-          <div className="soon">
-            <span className="soon__index">{pad(apps.length + 1)}</span>
-            <div>
-              <p className="soon__title">More products on the way</p>
-              <p className="soon__sub">new zoto products will appear here</p>
+            <div className="card card--soon">
+              <div className="card__top">
+                <span className="tile" aria-hidden="true">
+                  <Plus className="ico" aria-hidden="true" />
+                </span>
+                <span className="card__index">{pad(apps.length + 1)}</span>
+              </div>
+              <h3 className="card__name">More on the way</h3>
             </div>
           </div>
         </div>
